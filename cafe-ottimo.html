@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cafe Ottimo</title>
+<meta name="claude:search" content="Website for Cafe Ottimo, an all day cafe and restaurant serving breakfast, steaks, stuffed chicken, pasta, burgers, pizza, coffee, shakes and desserts. Menu is split into breakfast, mains, and drinks and desserts with prices. Clean editorial look in paper white, ink black and olive green.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f6f1; --surface:#ffffff; --text:#161712; --muted:#66685c; --line:#d9d8cc;
+  --accent:#4b5a28; --accent-text:#ffffff;
+  --pad:clamp(18px,5vw,56px);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14150f;--surface:#1c1d15;--text:#efeee4;--muted:#a7a899;--line:#33352a;--accent:#b9c77a;--accent-text:#14150f}}
+:root[data-theme="dark"]{--bg:#14150f;--surface:#1c1d15;--text:#efeee4;--muted:#a7a899;--line:#33352a;--accent:#b9c77a;--accent-text:#14150f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Instrument Sans',system-ui,sans-serif;font-size:16.5px;line-height:1.55}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;margin:0;line-height:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);font:inherit;font-weight:600;text-decoration:none;padding:13px 26px;border-radius:999px}
+.btn.alt{background:none;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
+.hero{padding:clamp(44px,10vw,120px) 0 clamp(32px,6vw,64px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;border-bottom:1.5px solid var(--text)}
+.hero h1{font-size:clamp(4.4rem,17vw,11rem);letter-spacing:-.03em}
+.hero h1 i{color:var(--accent)}
+.hero p{max-width:34ch;font-size:1.2rem;margin:18px 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.badge{width:150px;height:150px;border-radius:50%;border:1.5px solid var(--text);display:grid;place-content:center;text-align:center}
+.badge b{font-family:'Instrument Serif',serif;font-weight:400;font-size:3.4rem;line-height:1}
+.badge span{font-size:.85rem;color:var(--muted)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+.tab{flex:none;background:none;border:1.5px solid var(--line);color:var(--text);font:inherit;font-weight:500;padding:9px 20px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.panel{padding:clamp(30px,6vw,56px) 0 10px;columns:2 360px;column-gap:clamp(24px,5vw,64px)}
+.cat{break-inside:avoid;margin-bottom:38px}
+.cat h2{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:4px}
+.cat h2 i{color:var(--accent)}
+.cat .sub{color:var(--muted);margin:0 0 6px;font-size:.95rem}
+.cat ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--text)}
+.cat li{padding:12px 0;border-bottom:1px solid var(--line)}
+.cat .r{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.cat .n{font-weight:600}
+.cat .p{font-weight:500;white-space:nowrap}
+.cat .p small{color:var(--muted);font-size:.8rem;margin-left:4px}
+.cat .d{color:var(--muted);font-size:.93rem;margin:2px 0 0;max-width:46ch}
+.note{max-width:1000px;color:var(--muted);font-size:.93rem;padding-bottom:20px}
+.visit{background:var(--text);color:var(--bg);padding:clamp(36px,6vw,64px) 0;margin-top:20px}
+.visit h2{font-size:clamp(2.4rem,7vw,4rem);margin-bottom:18px}
+.visit .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.visit h3{font-size:1.5rem;margin-bottom:4px}
+.visit p{margin:0 0 6px;opacity:.85}
+.visit a{font-weight:600}
+.visit .btn{background:var(--bg);color:var(--text);opacity:1}
+footer{padding:18px 0;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.badge{width:120px;height:120px;order:-1}.badge b{font-size:2.6rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Cafe <i>Ottimo</i></h1>
+      <p>Breakfast, steaks, pasta and pizza, with coffee and dessert to finish. All in one menu.</p>
+      <div class="cta">
+        <a class="btn" href="#menu">See the menu</a>
+        <a class="btn alt" href="https://wa.me/92XXXXXXXXXX">WhatsApp</a>
+      </div>
+    </div>
+    <div class="badge" aria-label="Rated 4.2 on Google from 630 reviews"><div><b>4.2</b><br><span>630 Google reviews</span></div></div>
+  </header>
+</div>
+
+<div class="tabs" id="menu"><div class="wrap" role="tablist" aria-label="Menu" id="tabs"></div></div>
+<main class="wrap"><div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+<p class="note">Prices may change, so call to confirm.</p></main>
+
+<section class="visit"><div class="wrap">
+  <h2>Visit <i>us</i></h2>
+  <div class="g">
+    <div><h3>Order</h3><p>Phone: 03XX XXXXXXX</p><a class="btn" href="https://wa.me/92XXXXXXXXXX">WhatsApp us</a></div>
+    <div><h3>Find us</h3><p>Add the full address here</p><p><a href="https://www.google.com/maps/search/Cafe+Ottimo">Open in Google Maps</a></p></div>
+    <div><h3>Hours</h3><p>Add opening hours here</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Cafe Ottimo</div></footer>
+
+<script>
+function z(a,b,c){return [["S",a],["M",b],["L",c]]}
+var T=[
+{t:"Breakfast",c:[
+{n:"Savoury",i:[["Chicken and mushroom omelette",1100,"Grilled chicken, cheddar and caramelized mushroom onions"],["Florentine omelette",869,"Cream cheese and spinach"],["Marrakesh sunrise omelette",869,"Capsicum, chicken sausage, cheddar and Moroccan style sauce"],["Jalapeno cheese omelette",869,"Cheddar filled, with tangy jalapeno sauce"],["Signature steak and eggs",1309,"Beef steak and sausage with sunny side eggs and croissant"],["Omelette frittata",935,"Served with marinara and sour cream"],["Shakshuka",979,"Eggs in rich marinara with baby potatoes and mixed cheese"],["Scrambled eggs",759,"Three egg scramble with seasonal fruits and a light salad"]]},
+{n:"Desi",i:[["Anda paratha wrap",627,"Crispy paratha wrapped around eggs, with seasonal fruits"],["Lahori chan nay",550,"Slow cooked chickpeas in a tangy Lahori masala"],["Desi scrambled eggs",627],["Sun rise eggs and fruit",539,"Two eggs half fried, scrambled or omelette style"],["Skillet qeema",1045,"Minced meat sautéed with onions, green chillies and spices"],["Pakistani omelette",627],["Desi thali",979,"Qeema, Lahori channay, fresh yogurt and a warm paratha"]]},
+{n:"Sweets",i:[["Fruit symphony pancakes",935,"Soft pancakes with banana and whipped cream"],["La creme toast",979,"French toast with an ice cream cone, maple syrup and whipped cream"]]},
+{n:"Sides",i:[["Traditional lassi",290],["Bread slices",60],["Nutella",100],["Beef sausage",200],["Chicken sausage",100],["Croissant",200],["Single egg",60],["Paratha",100]]}]},
+{t:"Mains",c:[
+{n:"Small plates",i:[["Tacos",1199,"Softcorn tortillas with crispy chicken fingers, lettuce, jalapenos and special sauce"],["Nachos",1089,"Chicken, capsicum, jalapenos, melted cheese and sour cream"],["Crispy onion rings",715,"With honey mustard sauce"],["Cheese sticks",1529,"Deep fried cheddar with marinara"],["BBQ wings",1155,"Honey mustard, barbecue or chipotle"],["Honey mustard wings",1155],["Chipotle wings",1155],["Cheesy loaded fries",1155,"Fries in dynamite sauce"]]},
+{n:"Burgers",s:"Served with fries.",i:[["Jalapeno melt beef",1595,"Double patties with jalapeno cheese sauce"],["Double cheese beef",1595,"Classic American double cheese"],["Signature smash beef",1595,"Double smashed patty, cheddar, pickles and special sauce"],["Supreme chicken",1309,"Fried double patty with cheddar and spicy mayo"],["Crispy butter milk chicken",1309,"Deep fried chicken fillet"]]},
+{n:"Sandwiches",i:[["Club sandwich",1419,"Chicken, egg, mayo, lettuce, tomato and cheddar"],["Open beef sandwich",1969,"Chicken and beef with cheddar, served with fries"],["Ottimo special sandwich",1749,"Chicken and beef with cheddar, served with fries"]]},
+{n:"Pizza",i:[["Ottimo special pizza",z(1529,2079,2849),"Premium toppings on a crispy crust"]]},
+{n:"Pasta",i:[["Alfredo",1705,"Chicken in creamy alfredo sauce with parmesan"],["Spicy fettucine",1749,"In a spiced creamy sauce"],["Baked pasta",1749]]},
+{n:"Beef steak",i:[["Texas BBQ beef steak",2629,"With vegetables and mashed potatoes"],["Chardonnay steak",2849,"Creamy chardonnay sauce"],["American steak",2849,"Topped with fried egg and white sauce"],["Grilled fillet medallions steak",3575,"Three medallions with chili mint and BBQ sauce"],["Creamy mushroom beef",2629],["Classic shiitake mushroom steak",2849]]},
+{n:"Grilled chicken",s:"With mashed potatoes and sautéed vegetables.",i:[["Mexican steak",2079],["Jalapeno cheese steak",2079],["Spicy Moroccan steak",2299],["Tarragon butter steak",2079]]},
+{n:"Stuffed chicken",i:[["Butter stuffed breast",2409,"Butter, mushrooms and cheese with white sauce"],["Marengo",2299,"Stuffed with four cheeses, with mash and veggies"],["Cheesy stuffed chicken",1859,"Served with fries"],["Mushroom roulade",2189]]},
+{n:"From the sea",i:[["Finger fish",1694,"With tartar sauce and fries"],["Classic fish and chips",2134,"With sweet chili and tartar sauce"],["Dynamite prawns",2189]]},
+{n:"Chinese",s:"Served with egg fried rice.",i:[["Beef Thai Bangkok",1859],["Beef Thai hot basil",1859],["Beef chilli dry",1859],["Jungle beef",1969],["Chicken Thai hot basil",1639,"Stir fried with capsicum, onions and fresh basil"],["Thai chicken Bangkok",1639,"Sliced chicken in Thai sauce"]]},
+{n:"Soups",i:[["Hot and sour soup",429,"Spicy and tangy, with fresh veggies and chicken"],["Cream of mushroom soup",649],["Cream of chicken soup",649]]},
+{n:"Kids menu",i:[["French fries",495],["Chicken strips",869,"With mustard sauce and fries"],["Kiddie burger",759],["Itsy bitsy chicken bites",649]]}]},
+{t:"Drinks and desserts",c:[
+{n:"Coffee and tea",i:[["Espresso",390],["Americano",490],["Cappuccino",650],["Spanish latte",740],["Hazelnut latte",790],["Caramel latte",790],["Green tea",150],["Mixed tea",350]]},
+{n:"Shakes and coolers",i:[["Oreo shake",550],["Vanilla shake",550],["Strawberry shake",550],["Chocolate shake",550],["Caramel shake",690],["Peanut butter shake",790],["Fresh lime",290],["Lemonade",350],["Mint margarita",390],["Water, small",90],["Water, large",180]]},
+{n:"Desserts",i:[["Caramel bread pudding",649,"Baked with ice cream and caramel sauce"],["Molten lava",759,"With a scoop of vanilla ice cream"],["Three milk cake slice",539,"With lotus topping"],["New York cheesecake slice",979,"With a dip of caramel sauce"],["Death by chocolate slice",440,"Layers of cake and mousse"]]}]}
+];
+function r(n){return 'Rs '+n.toLocaleString('en-US')}
+var tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function show(k){
+  var h='';
+  T[k].c.forEach(function(c){
+    var w=c.n.split(' ');
+    h+='<section class="cat"><h2>'+c.n+'</h2>'+(c.s?'<p class="sub">'+c.s+'</p>':'')+'<ul>';
+    c.i.forEach(function(x){
+      var p=Array.isArray(x[1])?x[1].map(function(y){return y[0]+' '+r(y[1]).replace('Rs ','')}).join(' · '):r(x[1]);
+      h+='<li><div class="r"><span class="n">'+x[0]+'</span><span class="p">'+p+'</span></div>'+(x[2]?'<p class="d">'+x[2]+'</p>':'')+'</li>';
+    });
+    h+='</ul></section>';
+  });
+  panel.innerHTML=h;
+  Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute('aria-selected',j===k)});
+}
+T.forEach(function(t,k){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=t.t;b.onclick=function(){show(k)};tabs.appendChild(b)});
+show(0);
+</script>
+</body>
+</html>
